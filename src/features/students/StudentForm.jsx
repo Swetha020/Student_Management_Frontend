@@ -1,12 +1,13 @@
 import { useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { updateStudentAsync, addStudentAsync } from "./studentSlice";
-import { useParams } from "react-router-dom";
+import { useParams, useNavigate } from "react-router-dom";
 import { useEffect } from "react";
 import { toast } from "react-toastify";
 
 export const StudentForm = () => {
   const dispatch = useDispatch();
+  const navigation = useNavigate();
 
   const studentId = useParams().studentId;
   const isExistingStudent = studentId ? true : false;
@@ -46,10 +47,12 @@ export const StudentForm = () => {
         marks,
       };
       dispatch(updateStudentAsync(updatedStudent));
+      navigation("/");
       toast.success("Student Updated");
     } else {
       const newStudent = { name, age, grade, gender };
       dispatch(addStudentAsync(newStudent));
+      navigation("/");
       toast.success("Student Added");
     }
   };
@@ -68,6 +71,7 @@ export const StudentForm = () => {
               placeholder="Name"
               value={name}
               onChange={(e) => setName(e.target.value)}
+              required
             />
           </div>
           <div className="mb-3">
@@ -77,6 +81,7 @@ export const StudentForm = () => {
               placeholder="Age"
               value={age}
               onChange={(e) => setAge(e.target.value)}
+              required
             />
           </div>
           <div className="mb-3">
@@ -86,6 +91,7 @@ export const StudentForm = () => {
               placeholder="Grade"
               value={grade}
               onChange={(e) => setGrade(e.target.value)}
+              required
             />
           </div>
           <div className="mb-3 d-flex gap-3">
@@ -97,7 +103,8 @@ export const StudentForm = () => {
                 checked={gender === "Male"}
                 value="Male"
                 onChange={(e) => setGender(e.target.value)}
-                id="M"
+                id="Male"
+                required
               />
 
               <label htmlFor="Male" className="form-check-label">
@@ -112,6 +119,8 @@ export const StudentForm = () => {
                 checked={gender === "Female"}
                 value="Female"
                 onChange={(e) => setGender(e.target.value)}
+                id="Female"
+                required
               />
               <label htmlFor="Female" className="form-check-label">
                 Female
