@@ -1,0 +1,59 @@
+* {
+  font-family: Geneva, Verdana, sans-serif;
+  box-sizing: border-box;
+}
+
+.app-body {
+  margin: 30px auto;
+  max-width: 1000px;
+  padding: 20px;
+}
+
+.btn-holder {
+  margin: 20px 0px;
+  display: flex;
+  justify-content: flex-end;
+}
+
+.app-btn {
+  text-decoration: none;
+  color: white;
+  padding: 10px 25px;
+  border-radius: 7px;
+  background: linear-gradient(135deg, #7ed957, #31ae36);
+  transition: all 0.2s ease;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+}
+.app-btn:hover {
+  padding: 12px 30px;
+  background: linear-gradient(135deg, #6ccf4b, #3e8e41);
+}
+
+.student-list {
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+.student-item {
+  transition: 0.2s ease;
+}
+
+.student-item:hover {
+  background-color: #7ed95771;
+}
+
+.student-link {
+  text-decoration: none;
+  color: black;
+  display: block;
+  width: 100%;
+}
+
+.student-marks {
+  padding: 5px 10px;
+  background-color: #7ed9575c;
+}
+
+.student-attendance {
+  padding: 5px 10px;
+  background-color: #3e8e41a4;
+}
